@@ -1,6 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Enriqueta:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@300..900&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Outfit:wght@100..900&family=Ovo&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
 @import "tailwindcss";
 
-:root {
+
+.backeffect:hover{
+  height: 84%;
+  padding: 0px 3px;
+  border-radius: 13px;
+  background-color: #ffffff12;
+  color: white;
+}
+
+.scrollbar::-webkit-scrollbar{
+  display: none;
+}
+
+.boldText{
+  color:white;
+  font-weight: bolder;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.quespara{
+  color: rgb(173, 169, 169);
+  padding-left: 16px;
+  font-weight: 500;
+}
+
+.split {
+    display: flex;
+    flex-direction: row;
+    background-color: rgb(39, 38, 38);
+}
+
+.gutter {
+    background-color: #eeeeee26;
+    background-repeat: no-repeat;
+    background-position: 50%;
+}
+.gutter:hover{
+  background-color: #0a84ff;
+}
+
+.gutter.gutter-horizontal {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAeCAYAAADkftS9AAAAIklEQVQoU2M4c+bMfxAGAgYYmwGrIIiDjrELjpo5aiZeMwF+yNnOs5KSvgAAAABJRU5ErkJggg==');
+    cursor: col-resize;
+}
+
+.gutter {
+    background-color: #eeeeee26;
+    background-repeat: no-repeat;
+    background-position: 50%;
+}
+
+.gutter.gutter-vertical {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAFAQMAAABo7865AAAABlBMVEVHcEzMzMzyAv2sAAAAAXRSTlMAQObYZgAAABBJREFUeF5jOAMEEAIEEFwAn3kMwcB6I2AAAAAASUVORK5CYII=');
+    cursor: row-resize;
+}
+
+.blognav {
+  position: relative;
+  display: inline-block;
+  padding: 5px 0;
+  color: #000;
+}
+
+.blognav::before{
+ content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 10px;
+  background-color: #424040;
+  transition: width 0.3s ease-in-out;
+}
+
+.blognav:hover::before{
+   width: 100%;
+}
+
+
+/* :root {
   --background: #ffffff;
   --foreground: #171717;
 }
@@ -23,4 +103,4 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-}
+} */

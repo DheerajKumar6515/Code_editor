@@ -6,7 +6,7 @@ import CodeEditorNav from "@/Components/Navbar/CodeEditorNav";
 import CoderEditorNav1 from "@/Components/Navbar/CoderEditorNav1";
 import ProblemListNav from "@/Components/Navbar/ProblemListNav";
 import TestcaseNav from "@/Components/Navbar/TestcaseNav";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Split from "react-split";
 import TestCaseQues from "@/Components/TestCase/TestCaseQues";
 import { useListstore } from "@/store/useListstore";
@@ -23,13 +23,14 @@ import { Lightbulb } from "lucide-react";
 function SolveProblemPage() {
   const params = useParams();
   const [isCollabActive, setIsCollabActive] = useState(false);
-  const [size,Setsize]=useState(13)
-  const [hintLoading,SethintLoading]=useState(false);
+  const [size, Setsize] = useState(13);
+  const [hintLoading, SethintLoading] = useState(false);
   const language = useListstore((state) => state.language);
   const userCode = problemData((state) => state.userCode);
   const setUserCode = problemData((state) => state.setUserCode);
   const setActiveProblem = problemData((state) => state.setActiveProblem);
   const submitSolution = problemData((state) => state.submitSolution);
+  //const [isClient, setIsClient] = useState(false);
 
   const languageMap = {
     JavaScript: "javascript",
@@ -115,6 +116,7 @@ class Solution {
   };
 
   function showValue() {
+    if (!params.id) return;
     Problems.filter((ques) => {
       if (ques.id == params.id) {
         setActiveProblem({
@@ -129,61 +131,78 @@ class Solution {
     submitSolution();
   }
 
-  const toggleCollab = async() => {
-    if (!isCollabActive) {
-      toast("Start Collaboration.");
-      //start collab
-      const doc = new Y.Doc();
+  const toggleCollab = async () => {
+    try {
+      if (!isCollabActive) {
+        //start collab
+        const doc = new Y.Doc();
 
-       const {MonacoBinding}=await import('y-monaco');
-      // use problem id
-      const provider = new WebsocketProvider(
-        "ws://localhost:3000/problem",
-        `leetcode-problemNo-${params.id}`,
-        doc,
-      );
+        const { MonacoBinding } = await import("y-monaco");
+        // use problem id
+        const provider = new WebsocketProvider(
+          "wss://localhost:3000/problem",
+          `leetcode-problemNo-${params.id}`,
+          doc,
+        );
 
-      const yText = doc.getText("monaco");
-      const binding = new MonacoBinding(
-        yText,
-        editorRef.current.getModel(),
-        new Set([editorRef.current]),
-        provider.awareness,
-      );
+        //handle connection status
+        provider.on("status", (event) => {
+          // console.log(event.status)
+          if (event.status === "connected") {
+            toast.success("Synced with peers");
+          } else if (event.status === "connecting") {
+            toast.loading("Reconnecting...");
+          }
+        });
+        //handle connection error
+        provider.on("connection-error", (error) => {
+          toast.error("Connection failed. Check your internet.");
+        });
 
-      //store refs to disconnect later
-      providerRef.current = { provider, doc, binding };
-      setIsCollabActive(true);
-    } else {
-      toast("End collaboration.");
-      //stop collab
-      providerRef.current.provider.disconnect();
-      providerRef.current.doc.destroy();
-      providerRef.current.binding.destroy();
-      providerRef.current = null;
-      setIsCollabActive(false);
+        const yText = doc.getText("monaco");
+        const binding = new MonacoBinding(
+          yText,
+          editorRef.current.getModel(),
+          new Set([editorRef.current]),
+          provider.awareness,
+        );
+
+        //store refs to disconnect later
+        providerRef.current = { provider, doc, binding };
+        setIsCollabActive(true);
+      } else {
+        toast("End collaboration.");
+        //stop collab
+        providerRef.current.provider.disconnect();
+        providerRef.current.doc.destroy();
+        providerRef.current.binding.destroy();
+        providerRef.current = null;
+        setIsCollabActive(false);
+      }
+    } catch (err) {
+      toast.error("Failed to initialize collaboration.");
     }
   };
 
-  const getAIHint=async()=>{
-      const ques=Problems.filter((prob)=>prob.id == params.id).map((titl)=>titl.title);
-      //console.log(ques.toString());
-      const currentCode=editorRef.current.getValue();
-      const response=await fetch('/api/ai/hint',{
-        method:'POST',
-        body:JSON.stringify({
-          code:currentCode,
-          problem:ques.toString(),
-          lastError:""
-        })
-      })
+  const getAIHint = async () => {
+    if (!params.id) return;
+    const ques = Problems.filter((prob) => prob.id == params.id).map(
+      (titl) => titl.title,
+    );
+    const currentCode = editorRef.current.getValue();
+    const response = await fetch("/api/ai/hint", {
+      method: "POST",
+      body: JSON.stringify({
+        code: currentCode,
+        problem: ques.toString(),
+        lastError: "",
+      }),
+    });
 
-      const data=await response.json();
-      toast(data.hint)
-      SethintLoading(false)
-  }
-
-  // const [isClient, setIsClient] = useState(false);
+    const data = await response.json();
+    toast(data.hint);
+    SethintLoading(false);
+  };
 
   // useEffect(() => {
   //   setIsClient(true);
@@ -229,9 +248,9 @@ class Solution {
         minSize={0}
       >
         <div className="scrollbar overflow-y-scroll">
-          <Description params={params}/>
+          <Description params={params} />
         </div>
-        
+
         <div>
           <Split
             className="flex flex-col w-full h-[93vh]"
@@ -239,21 +258,30 @@ class Solution {
             sizes={[95, 5]}
           >
             <div className="scrollbar overflow-y-scroll relative">
-
-              <div onClick={()=>{ 
-                getAIHint
-                SethintLoading(true)
-                }} className='text-white absolute z-50 right-8 bottom-8  group text-xs flex items-center justify-center bg-neutral-600 w-10 rounded-full p-1 cursor-pointer'>
-                  {hintLoading ?
-            <div className="animate-spin inline-block size-5 border-3 border-blue-500 border-t-transparent rounded-[999px] text-primary" role="status" aria-label="loading">
-              <span className="sr-only">Loading...</span>
-            </div> :  <Lightbulb className='w-4 group-hover:text-yellow-200'/>} 
-             <span className="absolute top-9 bg-neutral-600 scale-0 group-hover:scale-100 p-1 rounded-lg ">hint</span>
-            </div>
-                 
-
+              <div
+                onClick={() => {
+                  getAIHint;
+                  SethintLoading(true);
+                }}
+                className="text-white absolute z-50 right-8 bottom-8  group text-xs flex items-center justify-center bg-neutral-600 w-10 rounded-full p-1 cursor-pointer"
+              >
+                {hintLoading ? (
+                  <div
+                    className="animate-spin inline-block size-5 border-3 border-blue-500 border-t-transparent rounded-[999px] text-primary"
+                    role="status"
+                    aria-label="loading"
+                  >
+                    <span className="sr-only">Loading...</span>
+                  </div>
+                ) : (
+                  <Lightbulb className="w-4 group-hover:text-yellow-200" />
+                )}
+                <span className="absolute top-9 bg-neutral-600 scale-0 group-hover:scale-100 p-1 rounded-lg ">
+                  hint
+                </span>
+              </div>
               <CodeEditorNav />
-              <CoderEditorNav1 Setsize={Setsize}/>
+              <CoderEditorNav1 Setsize={Setsize} />
               <Editor
                 height="100%"
                 theme="vs-dark"
@@ -263,13 +291,14 @@ class Solution {
                 onMount={handleEditorDidMount}
                 onChange={(value) => setUserCode(value || "")}
                 options={{
-                  fontSize:size <= 0 ? "12":size, // Set font size in pixels
+                  fontSize: size <= 0 ? "12" : size, // Set font size in pixels
                 }}
-              />;
+              />
+              ;
             </div>
             <div className="scrollbar overflow-y-scroll">
               <TestcaseNav />
-              <TestCaseQues params={params} editorRef={editorRef}/>
+              <TestCaseQues params={params} editorRef={editorRef} />
             </div>
           </Split>
         </div>

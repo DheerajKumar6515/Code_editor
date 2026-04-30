@@ -3,11 +3,13 @@ import Problems from '@/problems.json';
 import React,{memo, useState} from 'react'
 import DescriptionNav from '../Navbar/DescriptionNav'
 import { ChevronLeft, Lightbulb, Lock, PcCase,Dot, icons, LockIcon, LightbulbIcon, ListTree, MessageCircle } from 'lucide-react'
+import { problemData } from '@/store/problemData';
 
 
 const Description=memo(({params})=> {
    let id=params.id;
    const [openIndex, setOpenIndex] = useState(null);
+   
     const faqsData = [
         {
             icon:<PcCase className='w-4'/>,

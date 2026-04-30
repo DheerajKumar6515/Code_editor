@@ -8,20 +8,16 @@ import { problemData } from '@/store/problemData'
 const ProblemListNav=memo(({ showValue, toggleCollab, isCollabActive,Setcount})=> {
   const loading = problemData(state => state.loading);
   const Setloading = problemData(state => state.Setloading);
+ // const SetIncpcount=problemData(state => state.SetIncpcount);
+ // const SetDecpcount=problemData(state => state.SetDecpcount);
+
 
   const handleRunClick=useCallback(()=>{
     showValue();
     Setloading(true);
   },[showValue,Setloading])
 
-  const increment=()=>{
-    Setcount(prev=>prev+1);
-  }
-
-  const decrement=()=>{
-    Setcount(prev=>prev-1);
-  }
-
+  
   return (
     <div className='flex items-center py-2 justify-between text-white bg-black'>
 
@@ -29,7 +25,8 @@ const ProblemListNav=memo(({ showValue, toggleCollab, isCollabActive,Setcount})=
         <Link href="/">
           <Image src="/Logo.png" alt='logo' width={25} height={25} />
         </Link>
-        <p className='flex text-sm font-medium text-white/85'>Problem List <span><ChevronLeft onClick={decrement} className='w-5 text-gray-400 cursor-pointer' /></span> <span><ChevronRight onClick={increment} className='w-5 text-gray-400 cursor-pointer' /></span></p>
+        <p className='flex text-sm font-medium text-white/85'>Problem List <span><ChevronLeft  className='w-5 text-gray-400 cursor-pointer' /></span>
+         <span ><ChevronRight  className='w-5 text-gray-400 cursor-pointer' /></span></p>
         <span><Shuffle className='w-4 text-gray-400' /></span>
       </div>
 

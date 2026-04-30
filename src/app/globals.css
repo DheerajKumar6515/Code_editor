@@ -79,6 +79,26 @@
    width: 100%;
 }
 
+.yRemoteSelection {
+  background-color: rgba(250, 128, 114, 0.5);
+}
+.yRemoteSelectionHead {
+  border-left: orange solid 2px;
+  border-top: orange solid 2px;
+  border-bottom: orange solid 2px;
+  height: 100%;
+}
+.yRemoteSelectionHead::after {
+  content: attr(data-user-name); 
+  position: absolute;
+  top: -12px;
+  left: -2px;
+  font-size: 10px;
+  background-color: orange;
+  color: white;
+  padding: 0 2px;
+}
+
 
 /* :root {
   --background: #ffffff;

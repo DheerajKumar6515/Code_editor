@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "title": "Getting Started with Full Stack Development",
+    "description": "Learn the basics of full stack development and how to begin your journey.",
+    "content": "Full stack development involves working with both frontend and backend technologies. You need to understand HTML, CSS, JavaScript for frontend and Node.js, databases for backend. Start with small projects and gradually build complex apps.",
+    "image": "/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Deepak Kumar"
+  },
+  {
+    "id": 2,
+    "title": "Why React is So Popular",
+    "description": "Explore why React is one of the most loved frontend libraries.",
+    "content": "React makes UI development easier with reusable components and virtual DOM. It improves performance and developer productivity. Companies widely use it for scalable applications.",
+    "image": "/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Anita Sharma"
+  },
+  {
+    "id": 3,
+    "title": "Understanding JavaScript Closures",
+    "description": "Closures are a powerful concept in JavaScript.",
+    "content": "A closure is a function that remembers variables from its outer scope even after the outer function has finished execution. It is widely used in callbacks and functional programming.",
+    "image": "/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Rahul Verma"
+  },
+  {
+    "id": 4,
+    "title": "Top 5 Tips to Crack Coding Interviews",
+    "description": "Prepare effectively for coding interviews with these tips.",
+    "content": "Practice DSA daily, understand core concepts, solve problems on platforms like LeetCode, and work on projects. Communication and problem-solving approach matter a lot.",
+    "image": "/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Priya Singh"
+  },
+  {
+    "id": 5,
+    "title": "Node.js for Beginners",
+    "description": "Start building backend apps using Node.js.",
+    "content": "Node.js allows you to run JavaScript on the server. It is fast and scalable. You can build APIs, real-time apps, and microservices using Node and Express.",
+    "image": "/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Amit Patel"
+  },
+  {
+    "id": 6,
+    "title": "CSS Tricks for Better UI",
+    "description": "Improve your UI with simple CSS tricks.",
+    "content": "Use flexbox and grid for layout, animations for interactivity, and responsive design techniques. Clean UI improves user experience significantly.",
+    "image": "/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Neha Gupta"
+  },
+  {
+    "id": 7,
+    "title": "Introduction to MongoDB",
+    "description": "Learn how MongoDB works as a NoSQL database.",
+    "content": "MongoDB stores data in JSON-like format. It is flexible and scalable, making it ideal for modern applications. You can easily integrate it with Node.js.",
+    "image":"/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Vikas Yadav"
+  },
+  {
+    "id": 8,
+    "title": "Build Your First API",
+    "description": "Create a REST API using Express.js.",
+    "content": "Start by setting up a Node.js server, install Express, and create routes. APIs help connect frontend and backend efficiently.",
+    "image":"/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Sneha Kapoor"
+  },
+  {
+    "id": 9,
+    "title": "Git and GitHub Basics",
+    "description": "Version control is essential for developers.",
+    "content": "Git helps track code changes, and GitHub allows collaboration. Learn commands like commit, push, pull, and branching.",
+    "image": "/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Karan Mehta"
+  },
+  {
+    "id": 10,
+    "title": "How to Stay Consistent While Learning Coding",
+    "description": "Consistency is key in programming.",
+    "content": "Set daily goals, practice regularly, avoid burnout, and build projects. Even 1-2 hours daily can bring great results over time.",
+    "image": "/nature.jpeg",
+    "userImage": "/nature.jpeg",
+    "name": "Ritika Jain"
+  }
+]

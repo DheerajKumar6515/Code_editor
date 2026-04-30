@@ -42,7 +42,7 @@ const CoderEditorNav1=memo(({Setsize})=> {
         <div className='flex items-center gap-3'>
             {/* <ListMinus className='w-4 text-white/70 cursor-pointer'/> */}
              <span>
-                <input onChange={(e)=>Setsize(e.target.value)} className='w-10 bg-gray-400/40 rounded text-sm px-1 font-mono placeholder:text-white/60' type="number" placeholder='14' />
+                <input onChange={(e)=>Setsize(e.target.value)} className='w-10 bg-gray-400/40 rounded text-sm px-1 font-mono placeholder:text-white/60' type="number" placeholder='12' />
              </span>
             <Bookmark className='w-4 text-white/70 cursor-pointer'/>
             <Braces className='w-4 text-white/70 cursor-pointer'/>

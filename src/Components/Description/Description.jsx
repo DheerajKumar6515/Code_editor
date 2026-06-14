@@ -3,7 +3,7 @@ import Problems from '@/problems.json';
 import React,{memo, useState} from 'react'
 import DescriptionNav from '../Navbar/DescriptionNav'
 import { ChevronLeft, Lightbulb, Lock, PcCase,Dot, icons, LockIcon, LightbulbIcon, ListTree, MessageCircle } from 'lucide-react'
-import { problemData } from '@/store/problemData';
+//import { problemData } from '@/store/problemData';
 
 
 const Description=memo(({params})=> {

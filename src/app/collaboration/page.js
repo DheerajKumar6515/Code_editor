@@ -11,11 +11,14 @@ import { MoveLeft } from "lucide-react";
 //import { MonacoBinding } from "y-monaco";
 
 function page() {
-  const [username, Setusername] = useState(() => {
-    return typeof window !== "undefined"
-      ? new URLSearchParams(window.location.search).get("username") || ""
-      : "";
-  });
+  const [username, Setusername] = useState(
+  //   () => {
+  //   return typeof window !== "undefined"
+  //     ? new URLSearchParams(window.location.search).get("username") || ""
+  //     : "";
+  // }
+  ""
+);
   const [user, Setuser] = useState([]);
   const [isClient, setIsClient] = useState(false);
 
@@ -231,7 +234,7 @@ function page() {
             <h2 className="text-base font-medium text-white mb-5.5">
               Let's Collab..
             </h2>
-            <form className="flex flex-col gap-4">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="flex flex-col gap-2.5">
                 <label className="text-xs text-zinc-400">Name</label>
                 <input
@@ -243,7 +246,7 @@ function page() {
                 />
               </div>
 
-              <button onClick={handleSubmit}
+              <button 
                 type="submit"
                 className="bg-green-600 hover:bg-green-700 text-white text-base py-3 rounded-lg transition-colors cursor-pointer mt-1"
               >
@@ -276,7 +279,7 @@ function page() {
 
           <div
             onClick={handleDisconnect}
-            className="bg-green-600 hover:bg-green-600 p-1 cursor-pointer rounded text-white"
+            className="bg-green-600 mb-2 hover:bg-green-600 p-1 cursor-pointer rounded text-white"
           >
             <p className="text-center">Leave</p>
           </div>

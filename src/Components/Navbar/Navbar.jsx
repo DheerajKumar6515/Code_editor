@@ -1,4 +1,5 @@
 'use client'
+import { usePathname } from "next/navigation"
 import { CircleUserRound, Code, Handshake, House, Newspaper, PencilLine, WalletCards } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
@@ -6,17 +7,20 @@ import Login from "../Login/Login"
 import { useState } from "react"
 
 function Navbar() {
+    const pathname=usePathname();
     const [isOpen, SetisOpen] = useState(false)
     const [open,Setopen]=useState(false)
+   // console.log(pathname)
+
     return (
         <>
             {/* Login page */}
             {isOpen ? <Login SetisOpen={SetisOpen} /> : ""}
             {/* navbar sectioon */}
-            <div className="flex items-center justify-between px-3 xl:justify-evenly py-3 md:px-10">
+            <div className="flex items-center justify-between px-3 xl:justify-center xl:gap-20 xl:py-1.5 pt-2.5 md:px-10 ">
                 {/* for image */}
                 <div className="flex items-center gap-1 text-xl">
-                    <Image className="w-5 md:w-8" src='/Logo.png' alt="logo" width={30} height={30} />
+                    <Image className="w-5 md:w-8 xl:w-7" src='/Logo.png' alt="logo" width={30} height={30} />
                     <Link href="/" className="text-sm md:text-3xl xl:text-base text-white/80 font-medium font-sans cursor-pointer">CoderRank</Link>
                 </div>
                 {/* for links */}
@@ -31,10 +35,20 @@ function Navbar() {
                     </ul>
                 </div>
                 {/* for button */}
-                <div onClick={() => SetisOpen(true)} className="hidden xl:flex items-center gap-1 border-2 border-gray-500/60 px-1 md:py-2 xl:p-1 2xl:py-2 2xl:px-2.5 rounded-lg cursor-pointer">
+               {pathname === "/collaboration"? "": 
+               <div className="flex items-center gap-3">
+               <div onClick={() => SetisOpen(true)} className="hidden xl:flex items-center gap-1 border-2 border-gray-500/60 px-1 md:py-2 xl:p-1 2xl:py-2 2xl:px-2.5 rounded-lg cursor-pointer">
                     <CircleUserRound className="w-4 md:w-10 xl:w-4 text-white/80" />
                     <button className="text-xs md:text-xl xl:text-sm text-white/80 font-medium cursor-pointer">Login or Register</button>
+
                 </div>
+                {/*admin button */}
+                   <Link href="/admin" className="relative group">
+                      <CircleUserRound className="w-4 hidden xl:block md:w-10 xl:w-7 text-white/80" />
+                      <span className="text-white/50 scale-0 absolute top-7 -right-2 text-xs px-1 py-0.5 rounded bg-gray-600 group-hover:scale-100 transition-all duration-300">admin</span>
+                   </Link>
+                </div>
+                }
 
                 {/* for mobile view */}
                 <div>
@@ -53,6 +67,7 @@ function Navbar() {
                             <li><Link href="/developer" className="text-sm font-medium text-black/90 md:text-lg">Developer</Link></li>
                             <li><Link href="/price" className="text-sm font-medium text-black/90 md:text-lg">Price</Link></li>
                             <li><Link href="/collaboration" className="text-sm font-medium text-black/90 md:text-lg">Collaboration</Link></li>
+                            <li><Link href="/admin" className="text-sm font-medium text-black/90 md:text-lg">Admin</Link></li>
                         </ul>
 
                         <button onClick={()=>{

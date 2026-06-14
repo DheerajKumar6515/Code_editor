@@ -32,6 +32,7 @@ function SolveProblemPage() {
   const submitSolution = problemData((state) => state.submitSolution);
   //const [isClient, setIsClient] = useState(false);
 
+
   const languageMap = {
     JavaScript: "javascript",
     TypeScript: "typescript",

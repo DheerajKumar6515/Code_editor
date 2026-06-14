@@ -1,14 +1,12 @@
 import { ChevronLeft,ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import React from 'react'
-import Login from '../Login/Login'
+
 
 function Heropage() {
   return (
     <>
-      {/* Login page */}
-       {/* <Login/> */}
-
+     
     <div className='w-full h-[93%] xl:h-auto flex items-center'>
 
          {/* text div */}

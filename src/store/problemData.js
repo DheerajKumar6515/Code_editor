@@ -1,8 +1,8 @@
 import { create } from "zustand";
 import { GoogleGenAI } from "@google/genai";
 
-const GEMINI_API_KEY = "AIzaSyCVi1JAw9U3f6nuP318MS9cC_41-AhrDFA";
-const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+//const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 export const problemData = create((set) => ({
   // Data for the current problem
@@ -16,15 +16,20 @@ export const problemData = create((set) => ({
   // The code currently in the Monaco editor
   userCode: "",
 
+  //Loading animation for run button
   loading: false,
 
-  // inc/dec problem
-  pcount: 0,
+  //Loading animation for submit button
+  subLoading:false,
 
-  SetIncpcount: () => set((state) => ({ pcount: state.pcount + 1 })),
-  SetDecpcount: () => set((state) => ({ pcount: state.pcount - 1 })),
+  // inc/dec problem
+  count: 0,
+ 
+  Setcount:(res)=>set({count:res}),
 
   Setloading: (res) => set({ loading: res }),
+
+  SetsubLoading: (res) => set({ subLoading: res }),
 
   //Action to store testcase output
   setResult: (res) => set({ result: res }),
@@ -41,9 +46,57 @@ export const problemData = create((set) => ({
 
   // Action for when the user clicks 'Submit'
   submitSolution: async () => {
+    const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
     const { activeProblem, userCode, setResult, Setloading } =
       problemData.getState();
-    const prompt = `Act as a code judge. I will provide a function and multiple test cases.
+    //handle submit task with queue
+    // try {
+    //   Setloading(true);
+
+      //submit to Queue
+    //   const res = await fetch("/api/submit", {
+    //     method:'POST',
+    //     headers:{ 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({ userCode, activeProblem }),
+    //   });
+    //   console.log(res)
+    //   if (!res.ok) {
+    //         const errorData = await res.json().catch(() => ({ error: "Unknown error occurred" }));
+    //         console.error("Server Error:", errorData.error);
+    //         return;
+    //     }
+
+    //   const data = await res.json();
+    //   const jobId=data.jobId;
+      
+    //   const pollInterval = setInterval(async () => {
+    //     const statusRes = await fetch(`/api/checkStatus?jobId=${jobId}`);
+    //     if (!statusRes.ok) {
+    //   console.log("Waiting for server...");
+    //   return;
+    // }
+    //     let data;
+    //     if (res.ok) {
+    //        data = await res.json();
+    //     } else {
+    //       console.error("Server returned an error");
+    //     }
+
+    //     if (data.status === "completed") {
+    //       clearInterval(pollInterval);
+    //       //setResult(data.result);
+    //       console.log(data.result);
+    //       Setloading(false);
+    //     }
+    //   }, 2000);
+    // } catch (err) {
+    //   Setloading(false);
+    //   console.error(err);
+    // }
+
+    //handle submit task witout queue
+
+    const prompt = `Act as a code judge. I will provide a function andmultiple test cases.
     Return ONLY a JSON array indicating if each test case passed.
 
     User Code: ${userCode}
@@ -109,5 +162,5 @@ export const problemData = create((set) => ({
     // } catch (error) {
     //   console.error("Submission failed", error);
     // }
-  },
+  }
 }));

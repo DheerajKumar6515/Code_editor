@@ -12,12 +12,11 @@ import { MoveLeft } from "lucide-react";
 
 function page() {
   const [username, Setusername] = useState(
-  //   () => {
-  //   return typeof window !== "undefined"
-  //     ? new URLSearchParams(window.location.search).get("username") || ""
-  //     : "";
-  // }
-  ""
+    () => {
+    return typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("username") || ""
+      : "";
+  }
 );
   const [user, Setuser] = useState([]);
   const [isClient, setIsClient] = useState(false);

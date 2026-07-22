@@ -3,14 +3,16 @@ import React, { useState,useEffect, memo } from 'react'
 import { problemData } from '@/store/problemData';
 import Problems from "@/problems.json";
 import { FileSearchCorner } from 'lucide-react';
+import { stateData } from '@/store/stateData';
 
 
 const TestCaseQues=memo(({ params, editorRef })=> {
-    const [count, Setcount] = useState(0);
-     const prob = Problems.find(q => q.id == params.id)?.examples || [];
-    const [testCase, setTestCase] = useState([...prob]);
-    const [Loading, SetLoading] = useState(false);
+    const {Loading,count,SetLoading,Setcount,problemId}=stateData()
     const result = problemData(state => state.result);
+    const prob = Problems.find(q => q.id == params.id)?.examples || [];
+    const [testCase, setTestCase] = useState([...prob]);
+    // const [count, Setcount] = useState(0);
+    //const [Loading, SetLoading] = useState(false);
 
     let data;
     if (typeof result === 'string') {

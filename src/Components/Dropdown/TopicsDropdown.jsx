@@ -1,31 +1,33 @@
 'use client'
 import React,{useState} from 'react'
 import { useListstore } from '@/store/useListstore';
+import { stateData } from '@/store/stateData';
 
 function DifficultyDropdown({arr}) {
-    const [isOpen, setIsOpen] = useState(false);
+    const {topicDropdown,SettopicDropdown}=stateData()
+  //  const [isOpen, setIsOpen] = useState(false);
    const topics = useListstore((state) => state.topics);
    const setTopics = useListstore((state) => state.setTopics);
 
     const handleSelect = (top) => {
         setTopics(top);
-        setIsOpen(false);
+        SettopicDropdown(false);
     };
     //console.log(topics)
 
   return (
          
     <div className="flex flex-col w-22 text-sm relative">
-            <button type="button" onClick={() => setIsOpen(!isOpen)}
+            <button type="button" onClick={() => SettopicDropdown(!topicDropdown)}
                 className="w-23 text-left px-2 pr-2 py-1 rounded bg-gray-400/40 text-white/58 shadow-sm hover:bg-gray focus:outline-none"
             >
                 <span>{topics}</span>
-                <svg className={`w-3.5 h-5 inline cursor-pointer float-right transition-transform duration-200 ${isOpen ? "rotate-0" : "-rotate-90"}`} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#6B7280" >
+                <svg className={`w-3.5 h-5 inline cursor-pointer float-right transition-transform duration-200 ${topicDropdown ? "rotate-0" : "-rotate-90"}`} xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="#6B7280" >
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
             </button>
 
-            {isOpen && (
+            {topicDropdown && (
                 <ul className="fixed w-22.5 bg-gray-500/85 border border-gray-300 rounded shadow-md mt-8 py-2">
                     {arr.map((elm) => (
                         <li key={elm} className="px-4 py-2 hover:bg-gray-400/30 hover:text-white cursor-pointer" onClick={() => handleSelect(elm)} >

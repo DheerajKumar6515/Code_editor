@@ -8,17 +8,18 @@ import Dropdown from '../Dropdown/Dropdown';
 import DifficultyDropdown from '../Dropdown/Difficultydropdown';
 import TopicsDropdown from '../Dropdown/TopicsDropdown';
 import LanguagesDropdown from '../Dropdown/LanguagesDropdown';
-
+import { stateData } from '@/store/stateData';
 
 
 function Homepage() {
-  const [hasMounted, setHasMounted] = useState(false)
-  const [isOpen, SetisOpen] = useState(true);
+  const {hasMounted, setHasMounted,collapse,setCollapse}=stateData()
+  //const [hasMounted, setHasMounted] = useState(false)
+  //const [isOpen, SetisOpen] = useState(true);
   const Status = ["Todo","Attempted","Solved"];
   const Difficulty = ["Easy","Med","Hard"];
   const Topics = ["Array","String"];
-  const Language = ["C++","Java","Python","Javascript","Typescript","C#","C"];                              
-
+  const Language = ["C++","Java","Python","Javascript","Typescript","C#","C"];        
+                     
 
   useEffect(() => {
     setHasMounted(true)
@@ -30,11 +31,11 @@ function Homepage() {
     <div className='pt-3 relative w-full h-auto xl:w-1/2  m-auto'>
 
       {/* collapse */}
-      <div className={`scrollbar w-full ${isOpen ? 'h-8' : 'h-76'} px-0.5 md:px-3 py-1 overflow-y-scroll 2xl:overflow-hidden`}>
+      <div className={`scrollbar w-full ${collapse ? 'h-8 transition-all duration-300' : 'h-76 transition-all duration-300'} px-0.5 md:px-3 py-1 overflow-y-scroll 2xl:overflow-hidden`}>
         {topicsList.map((elm, idx) => (
           <Link href={elm.topic} key={idx} className='text-white/65 group text-sm px-1 hover:text-blue-500'>{elm.topic} <span className='bg-white/10 rounded-full p-0.5 text-xs text-gray-400 group-hover:text-blue-500'>{elm.count}</span></Link>
         ))}
-        <ChevronDown onClick={() => SetisOpen(!isOpen)} className='w-5 cursor-pointer text-gray-400 absolute top-0 right-1 hover:text-white' />
+        <ChevronDown onClick={() => setCollapse(!collapse)} className='w-5 cursor-pointer text-gray-400 absolute top-0 right-1 hover:text-white' />
       </div>
 
       {/* topics */}

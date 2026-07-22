@@ -13,8 +13,24 @@ const userSchema=new mongoose.Schema({
     password:{
         type:String,
         required:true
+    },
+    role:{
+        type:String,
+        default:"regular"
+    },
+    joinedAt:{
+       type:String,
+       default:Date
+    },
+    statu:{
+        type:String,
+        default:"active"
+    },
+    isAdmin:{
+        type:Boolean,
+        default:false
     }
-},{timestamp:true});
+},{timestamps:true});
 
 const User = mongoose.models.User || mongoose.model('User',userSchema);
 

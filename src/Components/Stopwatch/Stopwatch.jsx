@@ -2,11 +2,13 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Clock, RotateCcw } from "lucide-react";
+import { stateData } from "@/store/stateData";
 
 export default function Stopwatch() {
-  const [time, setTime] = useState(0);
-  const [running, setRunning] = useState(false);
-  const [showTimer, setShowTimer] = useState(false);
+  const {time, setTime,running, setRunning,showTimer, setShowTimer}=stateData()
+ // const [time, setTime] = useState(0);
+  //const [running, setRunning] = useState(false);
+ // const [showTimer, setShowTimer] = useState(false);
 
   const intervalRef = useRef(null);
 

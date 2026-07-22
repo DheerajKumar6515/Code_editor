@@ -1,5 +1,4 @@
 //import Image from "next/image";
-//https://dribbble.com/shots/26045791-Orbit-The-AI-Code-Editor-Landing-Page
 
 import Heropage from "@/Components/Heropage/Heropage";
 import Navbar from "@/Components/Navbar/Navbar";

@@ -12,6 +12,8 @@ import TestCaseQues from "@/Components/TestCase/TestCaseQues";
 import { useListstore } from "@/store/useListstore";
 import { problemData } from "@/store/problemData";
 import Problems from "@/problems.json";
+import { functionStore } from "@/store/functionStore";
+import { stateData } from "@/store/stateData";
 
 //for collaborattve
 import * as Y from "yjs";
@@ -22,16 +24,30 @@ import { Lightbulb } from "lucide-react";
 
 function SolveProblemPage() {
   const params = useParams();
-  const [isCollabActive, setIsCollabActive] = useState(false);
-  const [size, Setsize] = useState(13);
-  const [hintLoading, SethintLoading] = useState(false);
+  // const [isCollabActive, setIsCollabActive] = useState(false);
+  //const [size, Setsize] = useState(13);
+  // const [hintLoading, SethintLoading] = useState(false);
   const language = useListstore((state) => state.language);
-  const userCode = problemData((state) => state.userCode);
-  const setUserCode = problemData((state) => state.setUserCode);
-  const setActiveProblem = problemData((state) => state.setActiveProblem);
-  const submitSolution = problemData((state) => state.submitSolution);
-  //const [isClient, setIsClient] = useState(false);
+  const {userCode,setUserCode,setActiveProblem,submitSolution}=problemData();
+ // const userCode = problemData((state) => state.userCode);
+  //const setUserCode = problemData((state) => state.setUserCode);
+  //const setActiveProblem = problemData((state) => state.setActiveProblem);
+  //const submitSolution = problemData((state) => state.submitSolution);
+  const setFunctions = functionStore((state) => state.setFunctions);
+  const {
+    size,
+    Setsize,
+    isCollabActive,
+    setIsCollabActive,
+    hintLoading,
+    SethintLoading,
+    problemId,
+    SetproblemId
+  } = stateData();
 
+
+
+  //const [isClient, setIsClient] = useState(false);
 
   const languageMap = {
     JavaScript: "javascript",
@@ -205,6 +221,24 @@ class Solution {
     SethintLoading(false);
   };
 
+//set problemid
+  // useEffect(()=>{
+  //   if(params){
+  //     SetproblemId(params.id);
+  //   }
+
+  // },[params])
+
+  //set some function to zustand
+  useEffect(() => {
+    setFunctions({
+      showValue,
+      toggleCollab,
+    });
+  }, []);
+
+
+
   // useEffect(() => {
   //   setIsClient(true);
   // }, []);
@@ -238,11 +272,7 @@ class Solution {
 
   return (
     <div className="w-full h-screen bg-black">
-      <ProblemListNav
-        showValue={showValue}
-        toggleCollab={toggleCollab}
-        isCollabActive={isCollabActive}
-      />
+      <ProblemListNav />
       <Split
         className="split w-full h-[93vh] rounded-xl"
         sizes={[50, 50]}

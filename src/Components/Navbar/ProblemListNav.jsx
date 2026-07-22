@@ -5,17 +5,18 @@ import Stopwatch from '../Stopwatch/Stopwatch'
 import Link from 'next/link'
 import { problemData } from '@/store/problemData'
 import { toast } from 'react-toastify'
+import { functionStore } from '@/store/functionStore'
 
-const ProblemListNav = memo(({ showValue, toggleCollab, isCollabActive, Setcount }) => {
-  //const loading = problemData(state => state.loading);
-  //const Setloading = problemData(state => state.Setloading);
+
+const ProblemListNav = memo(() => { 
   const result=problemData(state=>state.result);
   const subLoading=problemData(state=>state.subLoading);
   const SetsubLoading=problemData(state=>state.SetsubLoading);
+  const functions=functionStore(state=>state.functions);
+  const {showValue, toggleCollab}=functions;
 
   const handleRunClick = useCallback(() => {
     showValue();
-    //Setloading(true);
     SetsubLoading(true)
 
     const handle=setTimeout(()=>{

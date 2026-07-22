@@ -1,15 +1,12 @@
-//"use client";
 import React from 'react'
-//import { useParams } from 'next/navigation';
 import BlogNav from '@/Components/Navbar/BlogNav';
 import blogdata from '@/blogdata.json'
 import Image from 'next/image';
 import Link from 'next/link';
  
 async function page({params}) {
-   //const value=useParams()
     const value=await params;
- // console.log(blogdata.filter((e)=>e.id == value.id))
+
   return (
     <div>
         

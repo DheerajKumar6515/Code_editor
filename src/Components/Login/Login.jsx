@@ -3,13 +3,13 @@ import { CircleX } from 'lucide-react'
 import React,{useState} from 'react'
 import { toast } from 'react-toastify'
 import { signIn } from 'next-auth/react'
-import { useRouter } from 'next/router'
-import { tryCatch } from 'bullmq'
+import { useRouter } from 'next/navigation'
+import { stateData } from '@/store/stateData'
 
 
-function Login({SetisOpen}) {
-
-    const [state, setState] = useState("login")
+function Login() {
+    const {loginState,SetloginState,SetloginFormOpen}=stateData()
+    //const [state, setState] = useState("login")
     const router=useRouter();
 
     const [formData, setFormData] = useState({
@@ -36,17 +36,36 @@ function Login({SetisOpen}) {
         })
 
         const data=await res.json();
+        setUserdetails(data);
         if(res.ok){
+            //Login for next auth session
+             try {
+             const response=await signIn("credentials",{
+            email:formData.email,
+            password:formData.password,
+            redirect:false
+        });
+        if(response.ok){
             toast.success('Signup successful');
+             router.push("/")
+            SetloginFormOpen(false);
 
+        }else{
+             toast.error(response.error)
+        }
+        } catch (err) {
+            toast.error("Something went wrong. Please try again.")
+        }
+            //end
             setFormData({
              username:"",
              email:"",
              password:""
             });
-        }else{
-            toast.error(data.message);
         }
+        // else{
+        //     toast.error(data.message);
+        // }
 
 
     }
@@ -54,18 +73,22 @@ function Login({SetisOpen}) {
     //for Login function
     const handleLogin=async(e)=>{
         e.preventDefault()
-         const {email,password}=formData;
         try {
              const res=await signIn("credentials",{
-            email,
-            password,
+            email:formData.email,
+            password:formData.password,
             redirect:false
         });
         if(res.error){
             toast.error(res.error)
         }else{
-            router.push("/")
             toast.success("login successful")
+            router.push("/")
+             SetloginFormOpen(false);
+             setFormData({
+             email:"",
+             password:""
+            });
         }
         } catch (err) {
             toast.error("Something went wrong. Please try again.")
@@ -80,14 +103,14 @@ function Login({SetisOpen}) {
                 // onSubmit={handleSubmit}
                 method='POST'
                 className="w-full sm:w-87.5 text-center bg-white/6 border border-white/10 rounded-2xl px-8 relative">
-                    <CircleX onClick={()=>{SetisOpen(false)}} className='w-4.5 text-white/30 absolute top-2 right-2 cursor-pointer'/>
+                    <CircleX onClick={()=>{SetloginFormOpen(false)}} className='w-4.5 text-white/30 absolute top-2 right-2 cursor-pointer'/>
                 <h1 className="text-white text-3xl mt-10 font-medium">
-                    {state === "login" ? "Login" : "Sign up"}
+                    {loginState === true ? "Login" : "Sign up"}
                 </h1>
 
                 <p className="text-gray-400 text-sm mt-2">Please sign in to continue</p>
 
-                {state !== "login" && (
+                {loginState !== true && (
                     <div className="flex items-center mt-6 w-full bg-white/5 ring-2 ring-white/10 focus-within:ring-indigo-500/60 h-12 rounded-full overflow-hidden pl-6 gap-2 transition-all ">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-white/60" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"> <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg>
                         <input type="text" name="username" placeholder="Name" className="w-full bg-transparent text-white placeholder-white/60 border-none outline-none " value={formData.username} onChange={handleChange} required />
@@ -111,18 +134,22 @@ function Login({SetisOpen}) {
                 </div>
 
                 <button type="submit" className="mt-2 w-full h-11 rounded-full text-white bg-indigo-600 hover:bg-indigo-500 transition cursor-pointer" >
-                    {state === "login" ? <span onClick={handleLogin}>Login</span> : <span onClick={handleSubmit}>Sign up</span>}
+                    {loginState === true ? <span onClick={handleLogin}>Login</span> : <span onClick={handleSubmit}>Sign up</span>}
                 </button>
 
-                <p onClick={() => setState(prev => prev === "login" ? "register" : "login")} className="text-gray-400 text-sm mt-3 mb-11 cursor-pointer" >
-                    {state === "login" ? "Don't have an account?" : "Already have an account?"}
-                    <span className="text-indigo-400 hover:underline ml-1">{state === "login" ? "Sign up" : "Login"}</span>
+                <p onClick={() =>
+                    //  SetloginState(prev => prev === "login" ? "register" : "login")
+                     SetloginState(!loginState)
+                    }
+                      className="text-gray-400 text-sm mt-3 mb-11 cursor-pointer" >
+                    {loginState === true ? "Don't have an account?" : "Already have an account?"}
+                    <span className="text-indigo-400 hover:underline ml-1">{loginState === true ? "Sign up" : "Login"}</span>
                 </p>
             </form>
-           
+
     </div>
-     
-     
+
+
 
   )
 }
